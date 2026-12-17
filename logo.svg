@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="56" viewBox="0 0 238 56" role="img" aria-label="Oral Bkids">
+  <g fill="none" stroke="#214531" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 26 25 6l22 20M9 22v24h32V22M25 46V34"/>
+  </g>
+  <path fill="#214531" d="M25 39C14 39 14 32 14 29c7 0 11 4 11 10Zm-1-5c0-11 7-14 13-14 0 8-4 14-13 14Z"/>
+  <circle fill="#be592f" cx="42" cy="9" r="5"/>
+  <text x="57" y="41" textLength="178" lengthAdjust="spacingAndGlyphs" fill="#214531" font-family="Georgia,Times New Roman,serif" font-weight="bold" font-size="36">Oral Bkids</text>
+</svg>
