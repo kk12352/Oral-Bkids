@@ -40,7 +40,8 @@ function url(file, hash='') {
   return file + (params.size?'?'+params:'') + hash;
 }
 const link = p => url(p.slug+'.html');
-const logo = '<img src="logo.svg" alt="Oral Bkids" width="204" height="48">';
+const brand = 'Oral-Bkids';
+const logo = `<img src="logo.svg?v=2" alt="${brand}" width="204" height="48">`;
 function photo(p) {
   const i = products.indexOf(p);
   return `<div class="photo" role="img" aria-label="${label(p.name)}" style="background-position:${i%4*100/3}% ${i<4?66.6:100}%"></div>`;
@@ -53,14 +54,14 @@ function navigation() {
     <a href="${home}#about">${tr('Our story','قصّتنا')}</a></nav>
     <div class="tools"><button id="language" lang="${arabic?'en':'ar'}">${icon('globe')}${tr('العربية','English')}</button>
     <button data-action="open" title="${tr('Cart','السلة')}" aria-label="${tr('Cart','السلة')} (${count()})">${icon('bag')}<span>${count()}</span></button></div></div>`;
-  $('footer').innerHTML = `<div class="wrap"><strong dir="ltr">Oral Bkids</strong>
+  $('footer').innerHTML = `<div class="wrap"><strong dir="ltr">${brand}</strong>
     <p>${tr('Our collection brings the colors of a sunlit garden indoors. Olive stripes, warm clay and woven textures tie together the things we use from breakfast to the evening wash-up.','نستمد ألوان مجموعتنا من حديقة تملؤها الشمس. تجمع الخطوط الزيتونية ودرجات الفخّار الدافئة والأنسجة المنسوجة بين قطع نستخدمها من فطور الصباح حتى غسل الأطباق مساءً.')}</p>
-    <small>${tr('Oral Bkids is an independent homeware brand and is not affiliated with Oral-B.','Oral Bkids علامة مستقلة للأدوات المنزلية، ولا ترتبط بعلامة Oral-B.')}</small></div>`;
+    <small><bdi dir="ltr">${brand}</bdi> ${tr('is an independent homeware brand and is not affiliated with Oral-B.','علامة مستقلة للأدوات المنزلية، ولا ترتبط بعلامة <bdi dir="ltr">Oral-B</bdi>.')}</small></div>`;
 }
 function homePage(){
   $('main').innerHTML = `<section class="hero"><div class="wrap"><div class="intro">
     <div class="kicker">${tr('Independent homeware','علامة مستقلة للأدوات المنزلية')}</div>
-    <h1 dir="ltr">Oral Bkids</h1><p>${tr('Everyday pieces for the kitchen, the garden and the spaces in between.','قطع يومية للمطبخ والحديقة وكل ركن في بيتك.')}</p>
+    <h1 dir="ltr">${brand}</h1><p>${tr('Everyday pieces for the kitchen, the garden and the spaces in between.','قطع يومية للمطبخ والحديقة وكل ركن في بيتك.')}</p>
     <a class="primary" href="#shop">${tr('Shop the collection','تسوّق المجموعة')}</a>
     </div></div></section>
     <section class="wrap collection" id="shop"><div class="row">
@@ -88,7 +89,7 @@ function detailPage(p) {
 function render() {
   document.documentElement.lang = arabic?'ar':'en';
   document.documentElement.dir = arabic?'rtl':'ltr';
-  document.title = (current?label(current.name):tr('Everyday Homeware','أدوات منزلية'))+' | Oral Bkids';
+  document.title = (current?label(current.name):tr('Everyday Homeware','أدوات منزلية'))+' | '+brand;
   navigation();
   if (current) detailPage(current); else homePage();
 }
@@ -112,14 +113,14 @@ function showCart(focusAction,idx) {
   (next || drawer.querySelector('[data-action=dismiss]')).focus({preventScroll:true});
 }
 function downloadList() {
-  const lines = ['Oral Bkids',tr('Shopping list','قائمة التسوّق'),''];
+  const lines = [brand,tr('Shopping list','قائمة التسوّق'),''];
   products.forEach((p,i)=>{
     if(cart[i]) lines.push(label(p.name),cart[i]+' x '+usd(p.cents)+' = '+usd(cart[i]*p.cents)+' USD','');
   });
   lines.push(tr('Total','المجموع')+': '+usd(total())+' USD');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
-  a.download='Oral-Bkids-shopping-list.txt';
+  a.download=brand+'-shopping-list.txt';
   drawer.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }

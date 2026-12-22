@@ -24,14 +24,16 @@ nav{gap:38px}
 .tools{gap:18px}
 .tools button{min-height:44px}
 .tools span{border-radius:20px;background:var(--ink);color:white;min-width:21px;line-height:21px;font-size:12px}
-.hero,.photo,.hero:after{background-image:url(home.webp);background-repeat:no-repeat}
+.hero,.photo{position:relative;background-image:url(home.webp);background-repeat:no-repeat}
+/* Align the wordmark punctuation with the same crop of the original product sprite. */
+.hero:after,.photo:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:url(hyphens.svg);background-repeat:no-repeat;background-position:inherit;background-size:inherit}
 .hero{display:flex;align-items:center;height:clamp(450px,42vw,750px);background-size:100% auto;background-position:50% 6%;background-color:#f6da9e}
 .hero .wrap{direction:ltr}
 .intro{width:40%;max-width:480px}
 [dir=rtl] .intro{direction:rtl;text-align:right}
 .kicker{color:var(--rust);font-weight:700;text-transform:uppercase;font-size:.81rem}
 .hero h1,footer strong{font-family:Georgia,'Times New Roman',serif}
-.hero h1{font-size:5.1rem;line-height:1.1;margin:15px 0}
+.hero h1{font-size:5.1rem;line-height:1.1;margin:15px 0;white-space:nowrap}
 .intro p{max-width:355px;font-size:1.16rem;line-height:1.6;margin-bottom:27px}
 .primary{background:var(--ink);color:white;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:6px;padding:12px 26px;font-size:.96rem;font-weight:600}
 .primary:hover{background:#315d46;color:white}
@@ -100,7 +102,7 @@ article{display:grid;grid-template-columns:84px 1fr auto;gap:14px;border-top:1px
 }
 @media(max-width:700px){
   .hero{display:block;height:auto;background-image:none;background-color:#fae0a5}
-  .hero:after{content:'';display:block;aspect-ratio:1.44;background-size:143% auto;background-position:right top}
+  .hero:after{position:static;display:block;aspect-ratio:1.44;background-image:url(hyphens.svg),url(home.webp);background-size:143% auto;background-position:right top}
   .intro{padding:30px 0;width:100%;max-width:none}
   .intro p{max-width:340px;margin-bottom:18px}
   .hero h1{margin:8px 0;line-height:1.12}
